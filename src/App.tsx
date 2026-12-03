@@ -5,10 +5,8 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { SystemsSection } from './components/SystemsSection';
 import { NAV_ITEMS, Topbar } from './components/Topbar';
-import { useTheme } from './hooks/useTheme';
 
 export default function App() {
-  const { theme, setTheme } = useTheme();
   const [activeSection, setActiveSection] = useState<string>('overview');
 
   useEffect(() => {
@@ -39,7 +37,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-app text-ink overflow-x-clip">
-      <Topbar activeSection={activeSection} theme={theme} onThemeChange={setTheme} />
+      <Topbar activeSection={activeSection} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6">
         <HeroSection />

@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { HERO_DATA } from '../data/profile';
-import type { ThemeMode } from '../hooks/useTheme';
 import { ScrollProgressBar } from './ScrollMotion';
-import { ThemeToggle } from './ThemeToggle';
 
 export interface NavItem {
   id: string;
@@ -20,17 +18,15 @@ export const NAV_ITEMS: NavItem[] = [
 
 interface TopbarProps {
   activeSection: string;
-  theme: ThemeMode;
-  onThemeChange: (theme: ThemeMode) => void;
 }
 
-export function Topbar({ activeSection, theme, onThemeChange }: TopbarProps) {
+export function Topbar({ activeSection }: TopbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-30 bg-topbar border-b border-edge">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        {/* Minimal Brand Mark (Zero Personal PII) */}
+        {/* Minimal Brand Mark */}
         <a
           href="#overview"
           className="flex items-center gap-2.5 text-ink no-underline"
@@ -62,13 +58,11 @@ export function Topbar({ activeSection, theme, onThemeChange }: TopbarProps) {
           })}
         </nav>
 
-        {/* Theme Switcher & Mobile Drawer Button */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle theme={theme} onChange={onThemeChange} />
-
+        {/* Mobile Drawer Button */}
+        <div className="flex items-center md:hidden">
           <button
             type="button"
-            className="btn btn-sm md:hidden"
+            className="btn btn-sm"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
